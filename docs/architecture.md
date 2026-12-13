@@ -42,6 +42,8 @@
 | 192.168.165.129 | srv-npg01 | SSH 22, SMB 445 | 192.168.165.0/24 only (ufw) |
 | 192.168.165.130 | WIN-NPG01 | ICMP echo (ping) allowed for the lab subnet, no other inbound | 192.168.165.0/24 |
 
+Status: the addresses above are configured now. The firewall rules (ufw), the static IP of the server and the hosts-file entry on Windows are planned and are not configured yet.
+
 Both VMs are in the VMware NAT network (VMnet8) and get their addresses from the VMware
 DHCP service. The server address must not change, because Windows maps the share by it,
 so the server will get a static IP in netplan. Windows resolves the name `srv-npg01`
