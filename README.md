@@ -6,8 +6,8 @@ Capstone project for the Operating System Architecture course.
 
 | Member | Role |
 |---|---|
-| Niyazbek Damir | Linux node: Ubuntu server, Samba file share, bash scripts |
-| Barat Alimkhan | Windows node: Windows workstation, PowerShell scripts |
+| Barat Alimkhan | Linux node: Ubuntu server, Samba file share, bash scripts |
+| Niyazbek Damir | Windows node: Windows workstation, PowerShell scripts |
 | Shakenov Tamerlan | Documentation: architecture, decisions, runbooks, evidence |
 
 
