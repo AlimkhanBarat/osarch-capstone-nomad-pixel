@@ -39,7 +39,7 @@ Capstone project for the Operating System Architecture course.
 
 | Milestone | Date | Status |
 |---|---|---|
-| 1: structure, architecture, decisions, ping | 13 Dec 2026 | In progress |
+| 1: structure, architecture, decisions, ping | 13 Dec 2026 | Done |
 | 2: onboarding, inventory, hardware standard | 27 Dec 2026 | Not started |
 | 3: scheduled job, runbooks, walkthrough | 10 Jan 2027 | Not started |
 
