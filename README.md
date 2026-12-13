@@ -2,7 +2,8 @@
 
 Capstone project for the Operating System Architecture course.
 
-## Team **Team name:** Nomad Pixel
+## Team 
+**Team name:** Nomad Pixel
 
 | Member | Role |
 |---|---|
