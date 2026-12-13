@@ -3,15 +3,16 @@
 ## Lab diagram
 
 ```
-   Windows PC with VMware Workstation Pro
+   Host laptop (Windows, VMware Workstation Pro)
+   ssh from host PowerShell --> 192.168.165.129 (admin access to the server)
 
    +------------- VMware NAT network VMnet8, 192.168.165.0/24 --------------+
    |                                                                         |
    |  +------------------------+   SMB tcp/445   +-------------------------+ |
    |  | WIN-NPG01              |---------------->| srv-npg01               | |
-   |  | Windows 11 (host)      |   SSH tcp/22    | Ubuntu Server 24.04 VM  | |
-   |  | 192.168.165.1          |---------------->| 192.168.165.129         | |
-   |  | (VMnet8 adapter)       |                 | sda  system disk  /     | |
+   |  | Windows 11 VM          |                 | Ubuntu Server 24.04 VM  | |
+   |  | 192.168.165.130        |                 | 192.168.165.129         | |
+   |  | 2 vCPU, 6 GB, 64 GB    |                 | sda  system disk  /     | |
    |  | Z: = \\srv-npg01\assets|                 | sdb  data  /srv/assets  | |
    |  +------------------------+                 | sdc  backup /srv/backup | |
    |              |                              | smbd, sshd, ufw, cron   | |
@@ -29,8 +30,9 @@
 | Node | Role | OS | Address |
 |------|------|----|---------|
 | srv-npg01 | File server for big art files, runs the nightly clean-up job | Ubuntu Server 24.04 (VM) | 192.168.165.129 |
-| WIN-NPG01 | Workstation of an artist or programmer, maps the share | Windows 11 (VMware host) | 192.168.165.1 (VMnet8 adapter) |
+| WIN-NPG01 | Workstation of an artist or programmer, maps the share | Windows 11 (VM) | 192.168.165.130 |
 | VMware NAT gateway | Routing and DNS to the Internet | built into VMware | 192.168.165.2 |
+| Host laptop | Runs both VMs, admin connects to the server by SSH | Windows, VMware Workstation Pro | 192.168.165.1 (VMnet8 adapter) |
 
 ## Addresses and services
 
@@ -38,12 +40,12 @@
 |---------|------|-----------------|-----------------|
 | 192.168.165.2 | VMware NAT gateway | routing, DNS | - |
 | 192.168.165.129 | srv-npg01 | SSH 22, SMB 445 | 192.168.165.0/24 only (ufw) |
-| 192.168.165.1 | WIN-NPG01 | ICMP echo (ping) allowed for the lab subnet | 192.168.165.0/24 |
+| 192.168.165.130 | WIN-NPG01 | ICMP echo (ping) allowed for the lab subnet, no other inbound | 192.168.165.0/24 |
 
-The network is VMware NAT (VMnet8). The server gets its address from the VMware DHCP
-service. The address must not change, because Windows maps the share by this address,
-so it will be fixed (static IP in netplan, or a DHCP reservation in VMware). Windows
-resolves the name `srv-npg01` with an entry in its hosts file.
+Both VMs are in the VMware NAT network (VMnet8) and get their addresses from the VMware
+DHCP service. The server address must not change, because Windows maps the share by it,
+so the server will get a static IP in netplan. Windows resolves the name `srv-npg01`
+with an entry in its hosts file.
 
 ## Share layout on srv-npg01 (planned)
 
@@ -71,14 +73,14 @@ resolves the name `srv-npg01` with an entry in its hosts file.
   decisions.md.
 - **Firewall on the server allows only the lab subnet.** SSH and SMB are not reachable
   from outside 192.168.165.0/24.
-- **NAT network.** Both nodes reach each other, and the server reaches the Internet
-  for package updates without extra setup.
+- **NAT network.** Both VMs reach each other, and the server reaches the Internet for
+  package updates without extra setup.
 
 ## Lab vs. real office
 
 | Lab | Real office |
 |-----|-------------|
 | VMware NAT gateway 192.168.165.2 | Office router, same subnet plan |
-| One Windows host plays all workstations | 12 PCs of programmers, artists, testers, producer |
+| One Windows VM plays all workstations | 12 PCs of programmers, artists, testers, producer |
 | Virtual disks sdb and sdc | Physical disks in the server |
 | Ubuntu VM on a laptop | Dedicated server machine |
