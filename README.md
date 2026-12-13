@@ -45,4 +45,4 @@ Capstone project for the Operating System Architecture course.
 | 3: scheduled job, runbooks, walkthrough | 10 Jan 2027 | Not started |
 
 ## AI use
-
+We use an AI assistant (Claude) to explain concepts and to draft documents. Every team member checks and understands the result which goes into the repository. The full declaration will be added in Milestone 3.
