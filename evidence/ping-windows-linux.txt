@@ -1,0 +1,49 @@
+Milestone 1 evidence: Windows node and Linux node reach each other
+Date: 2026-12-13
+Network: VMware NAT VMnet8, 192.168.165.0/24
+
+Nodes:
+  WIN-NPG01 (Windows 11 VM)       192.168.165.130
+  srv-npg01 (Ubuntu Server VM)    192.168.165.129
+
+----------------------------------------------------------------------
+1. From Windows (PowerShell) to Linux
+----------------------------------------------------------------------
+PS C:\WINDOWS\system32> ping 192.168.165.129
+
+Pinging 192.168.165.129 with 32 bytes of data:
+Reply from 192.168.165.129: bytes=32 time=275ms TTL=64
+Reply from 192.168.165.129: bytes=32 time<1ms TTL=64
+Reply from 192.168.165.129: bytes=32 time<1ms TTL=64
+Reply from 192.168.165.129: bytes=32 time<1ms TTL=64
+
+Ping statistics for 192.168.165.129:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 275ms, Average = 68ms
+
+Note: the first reply is slow because Windows first looks up the address of the
+Linux node on the network. TTL=64 is the default value of a Linux system.
+
+----------------------------------------------------------------------
+2. From Linux (Ubuntu) to Windows
+----------------------------------------------------------------------
+barat@localhost:~$ ping -c 4 192.168.165.130
+PING 192.168.165.130 (192.168.165.130) 56(84) bytes of data.
+64 bytes from 192.168.165.130: icmp_seq=1 ttl=128 time=0.960 ms
+64 bytes from 192.168.165.130: icmp_seq=2 ttl=128 time=0.589 ms
+64 bytes from 192.168.165.130: icmp_seq=3 ttl=128 time=0.528 ms
+64 bytes from 192.168.165.130: icmp_seq=4 ttl=128 time=0.915 ms
+
+--- 192.168.165.130 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3062ms
+rtt min/avg/max/mdev = 0.528/0.748/0.960/0.191 ms
+
+Note: TTL=128 is the default value of a Windows system.
+
+----------------------------------------------------------------------
+Result
+----------------------------------------------------------------------
+Both nodes reply to each other with 0% packet loss.
+To allow ping on Windows, this firewall rule was created (PowerShell, administrator):
+New-NetFirewallRule -DisplayName "Allow ICMPv4 ping" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow
