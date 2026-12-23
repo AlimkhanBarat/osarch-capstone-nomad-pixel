@@ -1,0 +1,28 @@
+Share access test, 2026-12-23
+User: testart (groups npg-staff, npg-art)
+
+--- Windows VM (DESKTOP-OJHNO2Q, 192.168.165.130), PowerShell ---
+PS> net use Z: \\srv-npg01\assets * /user:testart
+Type the password for \\srv-npg01\assets:
+The command completed successfully.
+
+PS> ipconfig | findstr 192.168.165
+   IPv4 Address. . . . . . . . . . . : 192.168.165.130
+   Default Gateway . . . . . . . . . : 192.168.165.2
+
+PS> Set-Content Z:\art\test.txt "hello from Windows"
+PS> Get-Content Z:\art\test.txt
+hello from Windows
+
+PS> Get-ChildItem Z:\builds
+Get-ChildItem : Access to the path 'Z:\builds' is denied.
+At line:1 char:1
++ Get-ChildItem Z:\builds
++ ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (Z:\builds:String) [Get-ChildItem], UnauthorizedAccessException
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+--- Server srv-npg01 (192.168.165.129) ---
+barat@srv-npg01:~$ sudo ls -l /srv/assets/art
+total 4
+-rw-rw----+ 1 testart npg-art 20 Dec 23 15:39 test.txt
