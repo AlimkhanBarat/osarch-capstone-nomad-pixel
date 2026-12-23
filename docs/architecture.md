@@ -10,7 +10,7 @@
    |                                                                         |
    |  +------------------------+   SMB tcp/445   +-------------------------+ |
    |  | WIN-NPG01              |---------------->| srv-npg01               | |
-   |  | Windows 11 VM          |                 | Ubuntu Server 24.04 VM  | |
+   |  | Windows 11 VM          |                 | Ubuntu Server 26.04 VM  | |
    |  | 192.168.165.130        |                 | 192.168.165.129         | |
    |  | 2 vCPU, 6 GB, 64 GB    |                 | sda  system disk  /     | |
    |  | Z: = \\srv-npg01\assets|                 | sdb  data  /srv/assets  | |
@@ -29,7 +29,7 @@
 
 | Node | Role | OS | Address |
 |------|------|----|---------|
-| srv-npg01 | File server for big art files, runs the nightly clean-up job | Ubuntu Server 24.04 (VM) | 192.168.165.129 |
+| srv-npg01 | File server for big art files, runs the nightly clean-up job | Ubuntu Server 26.04 (VM) | 192.168.165.129 |
 | WIN-NPG01 | Workstation of an artist or programmer, maps the share | Windows 11 (VM) | 192.168.165.130 |
 | VMware NAT gateway | Routing and DNS to the Internet | built into VMware | 192.168.165.2 |
 | Host laptop | Runs both VMs, admin connects to the server by SSH | Windows, VMware Workstation Pro | 192.168.165.1 (VMnet8 adapter) |
@@ -42,22 +42,24 @@
 | 192.168.165.129 | srv-npg01 | SSH 22, SMB 445 | 192.168.165.0/24 only (ufw) |
 | 192.168.165.130 | WIN-NPG01 | ICMP echo (ping) allowed for the lab subnet, no other inbound | 192.168.165.0/24 |
 
-Status: the addresses above are configured now. The firewall rules (ufw), the static IP of the server and the hosts-file entry on Windows are planned and are not configured yet.
-
-Both VMs are in the VMware NAT network (VMnet8) and get their addresses from the VMware
-DHCP service. The server address must not change, because Windows maps the share by it,
-so the server will get a static IP in netplan. Windows resolves the name `srv-npg01`
+Both VMs are in the VMware NAT network (VMnet8). The Windows VM gets its address from the
+VMware DHCP service. The server address must not change, because Windows maps the share by
+it, so the server has a static IP set in netplan. Windows resolves the name `srv-npg01`
 with an entry in its hosts file.
 
-## Share layout on srv-npg01 (planned)
+## Share layout on srv-npg01
 
 | Path | Owner:group | Mode | Who |
 |------|-------------|------|-----|
-| `/srv/assets` (data disk sdb) | root:npg-staff | 2770 | all 12 employees |
+| `/srv/assets` (data disk sdb) | root:npg-staff | 3770 | all 12 employees (sticky bit: they cannot delete or rename the team folders) |
 | `/srv/assets/art` | root:npg-art | 2770 | artists (setgid keeps the group on new files) |
 | `/srv/assets/builds` | root:npg-dev | 2770 | programmers and testers |
-| `/srv/assets/builds/cache`, `/srv/assets/tmp` | root:npg-dev | 2770 | cleaned every night by the clean-up job |
+| `/srv/assets/builds/cache`, `/srv/assets/tmp` | root:npg-dev | 2770 | programmers and testers; the nightly clean-up job (Milestone 3) will empty them |
 | `/srv/backup` (backup disk sdc) | root:root | 0700 | nobody over the network |
+
+The Samba share `assets` lets in only members of `npg-staff`. The folder permissions above then
+decide which team folder each person can open. Test result:
+[share-access-test.txt](../evidence/share-access-test.txt).
 
 ## Reasoning
 
