@@ -46,3 +46,9 @@ Capstone project for the Operating System Architecture course.
 
 ## AI use
 We use an AI assistant (Claude) to explain concepts and to draft documents. Every team member checks and understands the result which goes into the repository. The full declaration will be added in Milestone 3.
+
+| File | Tool | Used for |
+|---|---|---|
+| `scripts/powershell/New-Employee.ps1` | Claude Code | Draft of the script, first tests |
+| `scripts/powershell/Get-Inventory.ps1` | Claude Code | Draft of the script, first tests |
+| `scripts/powershell/README.md` | Claude Code | Draft of the text |

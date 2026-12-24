@@ -1,0 +1,4 @@
+# Bash scripts need Linux line endings, also when Git checks them out on Windows.
+# With \r\n Linux fails with "bad interpreter: /bin/bash^M".
+*.sh  text eol=lf
+*.ps1 text eol=crlf
