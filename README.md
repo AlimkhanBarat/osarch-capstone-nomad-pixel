@@ -46,12 +46,12 @@ Capstone project for the Operating System Architecture course.
 
 ## AI use
 We use an AI assistant (Claude) to explain concepts and to draft documents. Every team member checks and understands the result which goes into the repository. The full declaration will be added in Milestone 3.
-| `scripts/bash/new-npg-user.sh` | Claude | Draft of the script, explanation of the code |
-| `scripts/bash/README.md` | Claude | Draft of the text |
-| `docs/architecture.md`, `docs/decisions.md` | Claude | Draft of the text |
 
 | File | Tool | Used for |
 |---|---|---|
 | `scripts/powershell/New-Employee.ps1` | Claude Code | Draft of the script, first tests |
 | `scripts/powershell/Get-Inventory.ps1` | Claude Code | Draft of the script, first tests |
 | `scripts/powershell/README.md` | Claude Code | Draft of the text |
+| `scripts/bash/new-npg-user.sh` | Claude | Draft of the script, explanation of the code |
+| `scripts/bash/README.md` | Claude | Draft of the text |
+| `docs/architecture.md`, `docs/decisions.md` | Claude | Draft of the text |
