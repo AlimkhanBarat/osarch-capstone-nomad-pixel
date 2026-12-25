@@ -1,0 +1,66 @@
+Onboarding test on both nodes, 2026-12-25
+Started on WIN-NPG01 with scripts/powershell/New-Employee.ps1, which runs
+/opt/npg/new-npg-user.sh on srv-npg01 over SSH. Employee: timur (dev).
+Server time is UTC. The password is hidden by the script.
+
+--- SSH key login, no password ---
+PS C:\WINDOWS\system32> ssh -o BatchMode=yes barat@srv-npg01 "hostname; whoami"
+srv-npg01
+barat
+
+--- sudo rule: only the onboarding script runs without a password ---
+barat@srv-npg01:~$ sudo cat /etc/sudoers.d/npg-onboard
+barat ALL=(root) NOPASSWD: /opt/npg/new-npg-user.sh
+barat@srv-npg01:~$ sudo -k
+barat@srv-npg01:~$ sudo -n /opt/npg/new-npg-user.sh aigerim art
+2026-12-25 02:16:42 user aigerim already exists, groups checked
+2026-12-25 02:16:42 folder /srv/assets/users/aigerim is ready
+2026-12-25 02:16:42 Samba account aigerim already exists, password not changed
+2026-12-25 02:16:42 done: aigerim
+barat@srv-npg01:~$ sudo -n ls /root
+sudo: interactive authentication is required
+
+--- First run: the employee is created on both nodes ---
+PS C:\WINDOWS\system32> powershell -ExecutionPolicy Bypass -File C:\npg\New-Employee.ps1 -Username timur -FullName "Timur S." -Department dev -RemoteScript /opt/npg/new-npg-user.sh
+Password for timur (ignored if the account exists): ********
+Repeat the password: ********
+[1/3] Linux node (barat@srv-npg01)
+2026-12-25 02:40:37 created user timur (npg-staff,npg-dev)
+2026-12-25 02:40:37 folder /srv/assets/users/timur is ready
+
+2026-12-25 02:40:37 created Samba account timur
+2026-12-25 02:40:37 done: timur
+[2/3] Windows node (WIN-NPG01)
+  group npg-staff created
+  group npg-dev created
+  account timur created
+  timur added to Users
+  timur added to npg-staff
+  timur added to npg-dev
+  folder C:\NomadPixel\timur ready
+[3/3] Check
+
+  Linux:   uid=1002(timur) gid=1005(timur) groups=1005(timur),1001(npg-staff),1003(npg-dev)
+  Windows: timur (Timur S.), enabled: True
+Done: timur exists on both nodes.
+
+--- Second run of the same command: nothing breaks ---
+Password for timur (ignored if the account exists): ********
+Repeat the password: ********
+[1/3] Linux node (barat@srv-npg01)
+2026-12-25 02:59:42 user timur already exists, groups checked
+2026-12-25 02:59:42 folder /srv/assets/users/timur is ready
+2026-12-25 02:59:43 Samba account timur already exists, password not changed
+2026-12-25 02:59:43 done: timur
+[2/3] Windows node (WIN-NPG01)
+  group npg-staff already exists
+  group npg-dev already exists
+  account timur already exists, password not changed
+  timur is already in Users
+  timur is already in npg-staff
+  timur is already in npg-dev
+  folder C:\NomadPixel\timur ready
+[3/3] Check
+  Linux:   uid=1002(timur) gid=1005(timur) groups=1005(timur),1001(npg-staff),1003(npg-dev)
+  Windows: timur (Timur S.), enabled: True
+Done: timur exists on both nodes.
