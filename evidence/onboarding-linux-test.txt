@@ -1,0 +1,43 @@
+Onboarding script test on srv-npg01, 2026-12-25
+Script: /opt/npg/new-npg-user.sh, employee: aigerim (art)
+Server time is UTC. aigerim was created by an earlier run at about 01:30.
+The runs below are repeated runs: nothing is created twice and nothing breaks.
+
+--- Installed script ---
+barat@srv-npg01:~$ ls -l /opt/npg
+total 4
+-rwxr-xr-x 1 root root 2340 Dec 25 01:29 new-npg-user.sh
+
+--- Run without sudo is refused ---
+barat@srv-npg01:~$ /opt/npg/new-npg-user.sh aigerim art
+ERROR: run with sudo
+
+--- Repeated runs ---
+barat@srv-npg01:~$ sudo /opt/npg/new-npg-user.sh aigerim art
+2026-12-25 01:33:04 user aigerim already exists, groups checked
+2026-12-25 01:33:04 folder /srv/assets/users/aigerim is ready
+2026-12-25 01:33:04 Samba account aigerim already exists, password not changed
+2026-12-25 01:33:04 done: aigerim
+barat@srv-npg01:~$ sudo /opt/npg/new-npg-user.sh aigerim art
+2026-12-25 01:33:19 user aigerim already exists, groups checked
+2026-12-25 01:33:19 folder /srv/assets/users/aigerim is ready
+2026-12-25 01:33:19 Samba account aigerim already exists, password not changed
+2026-12-25 01:33:19 done: aigerim
+
+--- What was created ---
+barat@srv-npg01:~$ id aigerim
+uid=1001(aigerim) gid=1004(aigerim) groups=1004(aigerim),1001(npg-staff),1002(npg-art)
+barat@srv-npg01:~$ sudo ls -ld /srv/assets/users/aigerim
+drwx--S--- 2 aigerim npg-staff 4096 Dec 25 01:30 /srv/assets/users/aigerim
+barat@srv-npg01:~$ sudo pdbedit -u aigerim
+aigerim:1001:
+
+--- Windows VM, Z: connected as aigerim ---
+PS> Set-Content Z:\users\aigerim\test.txt "hello"
+PS> dir Z:\users\aigerim
+
+    Directory: Z:\users\aigerim
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12/25/2026   7:44 AM              7 test.txt
