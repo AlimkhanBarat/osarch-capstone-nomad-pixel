@@ -86,3 +86,34 @@ Windows cannot delete the backups by mistake.
 About 5 minutes a week of the producer's time. The backup disk must be at least as big as
 the data disk.
 
+## Decision 4: How the Windows script gets access to the server
+
+**Date:** 2026-12-25
+
+**Problem:** One command on Windows must create the employee on both nodes. The
+PowerShell script starts the bash script on srv-npg01 over SSH, and the bash script needs
+root rights. Nobody is there to type the SSH password and the sudo password.
+
+**Considered:**
+- *Type both passwords every time*: nothing to set up, but the script cannot run as one
+  command.
+- *Save the password in the script*: easy, but everyone who can read the repository would
+  see it.
+- *SSH login as root with a key*: no sudo needed, but a stolen key gives full control of
+  the server.
+- *SSH key for a normal user and a sudo rule for one script*: a few more steps to set up,
+  but the rights are limited.
+
+**Chose:** An ed25519 SSH key on WIN-NPG01 for the server user `barat`, and one rule in
+`/etc/sudoers.d/npg-onboard`:
+`barat ALL=(root) NOPASSWD: /opt/npg/new-npg-user.sh`
+
+**Why:** No password is stored in the repository. Without a password, sudo runs only this
+script; other sudo commands still ask for it. We tested this: the script ran, and
+`sudo -n ls /root` was refused. The script belongs to root (mode 755), so `barat` cannot
+change it without the sudo password.
+
+**Cost:** 0 KZT. The key has no passphrase, so anyone who gets into the admin's Windows
+account can log in to the server as `barat` and create employees. If that happens, we
+delete the key from `authorized_keys` on the server.
+
