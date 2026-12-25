@@ -108,10 +108,10 @@ root rights. Nobody is there to type the SSH password and the sudo password.
 `/etc/sudoers.d/npg-onboard`:
 `barat ALL=(root) NOPASSWD: /opt/npg/new-npg-user.sh`
 
-**Why:** No password is stored in the repository. Without a password, sudo runs only this
-script; other sudo commands still ask for it. We tested this: the script ran, and
-`sudo -n ls /root` was refused. The script belongs to root (mode 755), so `barat` cannot
-change it without the sudo password.
+**Why:** There was no password in repository. Without the password, sudo would run only this
+script; others sudo commands still ask for it. We tested: the script run, and
+`sudo -n ls /root` was refused. The script belongs to the root (mode 755), consequently `barat` cannot
+change it without the sudo pasword.
 
 **Cost:** 0 KZT. The key has no passphrase, so anyone who gets into the admin's Windows
 account can log in to the server as `barat` and create employees. If that happens, we
