@@ -16,7 +16,7 @@ Do this on WIN-NPG01, in the Windows account that will run the scripts.
    `192.168.165.129 srv-npg01` to `C:\Windows\System32\drivers\etc\hosts`.
 2. The SSH key works: `ssh barat@srv-npg01 hostname` prints `srv-npg01` and asks for no
    password. Answer `yes` to the host key question the first time.
-3. The bash onboarding script is on the server: `ssh barat@srv-npg01 "ls -l /usr/local/sbin/onboard.sh"`.
+3. The bash onboarding script is on the server: `ssh barat@srv-npg01 "ls -l /opt/npg/new-npg-user.sh"`.
 4. Scripts may run in this window: `Set-ExecutionPolicy -Scope Process Bypass`.
 
 ## Create an employee

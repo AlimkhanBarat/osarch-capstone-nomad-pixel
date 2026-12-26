@@ -27,7 +27,7 @@ param(
     [string]$Department,
 
     [string]$Server = 'barat@srv-npg01',
-    [string]$RemoteScript = '/usr/local/sbin/onboard.sh',
+    [string]$RemoteScript = '/opt/npg/new-npg-user.sh',
     [string]$WorkRoot = 'C:\NomadPixel'
 )
 
