@@ -13,4 +13,4 @@ Who did what, week by week.
 | 21 - 27 Dec | Barat | Ran Damir's `Get-Inventory.ps1` on both nodes and saved the CSV | [b3bb429](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/b3bb429) | 0.3 |
 | 21 - 27 Dec | Damir | Windows onboarding and inventory scripts | [1c2ac78](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/1c2ac78) | not recorded |
 | 21 - 27 Dec | Damir | New path of the Linux script | [a87c5de](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/a87c5de) | not recorded |
-| 21 - 27 Dec | Tamerlan | Hardware standard, decisions 5-7, build log | this upload | not recorded |
+| 21 - 27 Dec | Tamerlan | Hardware standard, decisions 5-7, build log | [9fde101](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/9fde101), [e081618](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/e081618) | not recorded |
