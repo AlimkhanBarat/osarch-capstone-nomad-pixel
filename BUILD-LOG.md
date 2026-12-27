@@ -11,6 +11,8 @@ Who did what, week by week.
 | 21 - 27 Dec | Barat | `new-npg-user.sh`: installed on the server, run twice, checked from Windows | [8d3a2f7](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/8d3a2f7), [7726904](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/7726904), [e127433](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/e127433) | 2 |
 | 21 - 27 Dec | Barat | SSH key and sudo rule, so that Damir's `New-Employee.ps1` can call the bash script; test on both nodes | [cec0ea2](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/cec0ea2), [16ccbc0](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/16ccbc0), [dcde99c](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/dcde99c) | 0.3 |
 | 21 - 27 Dec | Barat | Ran Damir's `Get-Inventory.ps1` on both nodes and saved the CSV | [b3bb429](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/b3bb429) | 0.3 |
+| 21 - 27 Dec | Barat | Decision 4, `scripts/bash/README.md`, onboarding test with the default path | `1af3fa8`, `eb29dce`, `4b7a95b` | ? |
 | 21 - 27 Dec | Damir | Windows onboarding and inventory scripts | [1c2ac78](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/1c2ac78) | not recorded |
 | 21 - 27 Dec | Damir | New path of the Linux script | [a87c5de](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/a87c5de) | not recorded |
 | 21 - 27 Dec | Tamerlan | Hardware standard, decisions 5-7, build log | [9fde101](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/9fde101), [e081618](https://github.com/AlimkhanBarat/osarch-capstone-nomad-pixel/commit/e081618) | not recorded |
+
