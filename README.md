@@ -41,7 +41,7 @@ Capstone project for the Operating System Architecture course.
 | Milestone | Date | Status |
 |---|---|---|
 | 1: structure, architecture, decisions, ping | 13 Dec 2026 | Done |
-| 2: onboarding, inventory, hardware standard | 27 Dec 2026 | In progress |
+| 2: onboarding, inventory, hardware standard | 27 Dec 2026 | Done |
 | 3: scheduled job, runbooks, walkthrough | 10 Jan 2027 | Not started |
 
 ## AI use
@@ -55,3 +55,5 @@ We use an AI assistant (Claude) to explain concepts and to draft documents. Ever
 | `scripts/bash/new-npg-user.sh` | Claude | Draft of the script, explanation of the code |
 | `scripts/bash/README.md` | Claude | Draft of the text |
 | `docs/architecture.md`, `docs/decisions.md` | Claude | Draft of the text |
+| `docs/hardware-standard.md`, decisions 5-7 | Claude | Price search, draft of the text |
+| `BUILD-LOG.md` | Claude | Draft from the commit history |
