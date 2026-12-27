@@ -117,3 +117,59 @@ change it without the sudo pasword.
 account can log in to the server as `barat` and create employees. If that happens, we
 delete the key from `authorized_keys` on the server.
 
+
+## Decision 5: Workstation models
+
+**Date:** 2026-12-27
+
+**Considered:**
+- *Keep the current PCs*: no cost now, but we do not know what they are, and there is no
+  standard for repair or replacement.
+- *One powerful PC for all 12*: simplest, but the producer does not need a graphics card.
+- *A different PC for each job*: fits each person best, but four models to maintain.
+- *Two models*: a Game PC for programmers, artists and testers, an Office PC for the producer.
+
+**Chose:** Two models, see [hardware-standard.md](hardware-standard.md).
+
+**Why:** 11 people work with the game itself and need a graphics card and 32 GB of RAM. Two
+models are easy to set up and replace.
+
+**Cost:** 743 700 KZT for a Game PC, 223 887 KZT for the Office PC, plus 97 890 KZT for each
+Windows licence.
+
+## Decision 6: Server hardware
+
+**Date:** 2026-12-27
+
+**Considered:**
+- *An ordinary desktop PC as the server*: cheaper, but no ECC memory and it is not designed
+  to work day and night.
+- *A ready-made NAS box*: easy to manage, but our setup and scripts are for Ubuntu.
+- *A small tower server*: more expensive, has ECC memory and four disk bays.
+
+**Chose:** Dell PowerEdge T150 with Ubuntu Server, and a UPS.
+
+**Why:** All art files are on this one machine, so reliability matters more than the lowest
+price. What we built in the lab works on it in the same way.
+
+**Cost:** 599 950 KZT for the server and 111 020 KZT for the UPS. One server is still a single
+point of failure: if it breaks, work stops until it is repaired.
+
+## Decision 7: Disk sizes
+
+**Date:** 2026-12-27
+
+**Considered:**
+- *4 TB data and 4 TB backup*: meets "backup at least as big as data" from decision 3, but
+  seven full copies fit only if the files are about 0.5 TB.
+- *4 TB data and 8 TB backup*: costs more, seven full copies fit up to about 0.9 TB of files.
+- *Disks big enough for seven copies of a full 4 TB*: about 28 TB of backup space, too
+  expensive for a studio of 12.
+
+**Chose:** 4 TB data disk, 8 TB backup disk, 4 TB external USB disk.
+
+**Why:** Art files often do not compress well, so we count each of the 7 copies at full size.
+We assume the studio has less than 0.9 TB of files today.
+
+**Cost:** 129 521 + 217 090 + 98 935 = 445 546 KZT. When the files grow over 0.9 TB, we must
+keep fewer copies, buy a bigger backup disk or copy only the changes.
